@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arquitetura de referência — PampaNode</title>
-<meta name="description" content="Como Samba AD, WireGuard, Docker, Nginx, backup e AWS se encaixam em um ambiente corporativo.">
+<title>Arquitetura e processo — PampaNode</title>
+<meta name="description" content="Como servidores, rede, acesso remoto e nuvem se encaixam em um ambiente corporativo, e as seis etapas de trabalho do diagnóstico à documentação.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7faf8" id="metaTheme">
-<meta property="og:title" content="Arquitetura de referência — PampaNode">
-<meta property="og:description" content="Como Samba AD, WireGuard, Docker, Nginx, backup e AWS se encaixam em um ambiente corporativo.">
+<meta property="og:title" content="Arquitetura e processo — PampaNode">
+<meta property="og:description" content="Como servidores, rede, acesso remoto e nuvem se encaixam em um ambiente corporativo, e as seis etapas de trabalho do diagnóstico à documentação.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -29,7 +29,6 @@
       <nav class="nav-links" id="navLinks" aria-label="Principal">
         <a href="servicos.html">Serviços</a>
         <a href="arquitetura.html" aria-current="page">Arquitetura</a>
-        <a href="processo.html">Processo</a>
         <a href="sobre.html">Sobre</a>
         <a class="btn btn-primary btn-mobile" href="contato.html">Falar comigo</a>
       </nav>
@@ -51,15 +50,15 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Arquitetura de referência</span>
-      <h2>Como as peças se encaixam</h2>
-      <p>Um desenho típico dos ambientes que implantei e mantenho: Linux como base, serviços em containers e a nuvem quando ela faz sentido.</p>
+      <h1>Como as peças se encaixam</h1>
+      <p>Um exemplo de como os ambientes que implanto e mantenho se organizam: servidor Linux como base, sistemas em containers e a nuvem quando ela faz sentido.</p>
     </div>
 
     <div class="card diagram-card reveal">
       <div class="diagram-scroll">
         <svg class="diagram" viewBox="0 12 960 384" role="img" aria-labelledby="dgTitle dgDesc">
           <title id="dgTitle">Arquitetura de referência</title>
-          <desc id="dgDesc">Estações Windows autenticam no Samba AD, a equipe remota acessa por VPN WireGuard e o navegador acessa a intranet em Docker com Nginx. Os serviços ficam em um servidor Linux, que se conecta à AWS (EC2 e Lightsail) para deploy e monitoramento.</desc>
+          <desc id="dgDesc">As estações de trabalho autenticam no Active Directory, a equipe remota acessa por VPN e o navegador acessa a intranet. Os serviços ficam em um servidor Linux, que se conecta à nuvem da AWS para publicação e monitoramento.</desc>
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M1 1.5 L8.5 5 L1 8.5z"/></marker>
           </defs>
@@ -77,21 +76,21 @@
           <rect class="d-box" x="312" y="30" width="320" height="350" rx="16"/>
           <text class="d-group" x="336" y="62">Linux Server</text>
           <rect class="d-tile hot" x="336" y="88" width="272" height="58" rx="10"/>
-          <text class="d-name" x="354" y="113">Samba AD</text><text class="d-sub" x="354" y="131">Active Directory em Linux</text>
+          <text class="d-name" x="354" y="113">Active Directory</text><text class="d-sub" x="354" y="131">usuários, grupos e estações</text>
           <rect class="d-tile hot" x="336" y="156" width="272" height="58" rx="10"/>
-          <text class="d-name" x="354" y="181">WireGuard</text><text class="d-sub" x="354" y="199">VPN para acesso remoto</text>
+          <text class="d-name" x="354" y="181">VPN</text><text class="d-sub" x="354" y="199">acesso remoto seguro</text>
           <rect class="d-tile hot" x="336" y="224" width="272" height="58" rx="10"/>
-          <text class="d-name" x="354" y="249">Docker + Nginx</text><text class="d-sub" x="354" y="267">intranet e serviços em containers</text>
+          <text class="d-name" x="354" y="249">Intranet e sistemas</text><text class="d-sub" x="354" y="267">serviços em containers</text>
           <rect class="d-tile" x="336" y="292" width="272" height="58" rx="10"/>
-          <text class="d-name" x="354" y="317">Borg Backup + Bash</text><text class="d-sub" x="354" y="335">rotinas automatizadas</text>
+          <text class="d-name" x="354" y="317">Backup e automação</text><text class="d-sub" x="354" y="335">tarefas agendadas</text>
 
           <!-- AWS -->
           <rect class="d-box" x="722" y="30" width="214" height="350" rx="16"/>
           <text class="d-group" x="742" y="62">AWS</text>
           <rect class="d-tile" x="742" y="130" width="174" height="58" rx="10"/>
-          <text class="d-name" x="760" y="155">EC2</text><text class="d-sub" x="760" y="173">aplicações e serviços</text>
+          <text class="d-name" x="760" y="155">Servidores virtuais</text><text class="d-sub" x="760" y="173">aplicações e serviços</text>
           <rect class="d-tile" x="742" y="222" width="174" height="58" rx="10"/>
-          <text class="d-name" x="760" y="247">Lightsail</text><text class="d-sub" x="760" y="265">instâncias simples</text>
+          <text class="d-name" x="760" y="247">Hospedagem</text><text class="d-sub" x="760" y="265">sites e sistemas menores</text>
 
           <!-- Conexões -->
           <path class="d-line" d="M224 117 H334" marker-end="url(#arr)"/>
@@ -101,12 +100,30 @@
           <path class="d-line" d="M224 253 H334" marker-end="url(#arr)"/>
           <text class="d-label" x="279" y="244">acesso</text>
           <path class="d-line" d="M634 205 H720" marker-start="url(#arr)" marker-end="url(#arr)"/>
-          <text class="d-label" x="677" y="194">deploy</text>
+          <text class="d-label" x="677" y="194">publicação</text>
           <text class="d-label" x="677" y="226">monitoramento</text>
         </svg>
       </div>
-      <p class="diagram-note">Exemplo ilustrativo. Cada projeto é dimensionado conforme o tamanho e a necessidade da empresa.</p>
+      <p class="diagram-note">Exemplo ilustrativo. Cada trabalho é dimensionado conforme o tamanho e a necessidade da empresa.</p>
     </div>
+  </div>
+</section>
+
+<section class="section tight-top" id="processo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Como eu trabalho</span>
+      <h2>Do diagnóstico à documentação</h2>
+      <p>Todo trabalho segue as mesmas seis etapas, para o resultado ser claro e fácil de manter depois.</p>
+    </div>
+    <ol class="steps reveal">
+      <li class="step"><div class="step-dot">01</div><h3>Diagnóstico</h3><p>Levanto como o ambiente funciona hoje, onde estão os problemas e quais são os riscos.</p></li>
+      <li class="step"><div class="step-dot">02</div><h3>Provisionamento</h3><p>Preparo servidores, nuvem e contas de usuários de acordo com o que foi combinado.</p></li>
+      <li class="step"><div class="step-dot">03</div><h3>Containerização</h3><p>Sistemas e serviços ficam organizados em containers, o que facilita atualizar e recriar quando preciso.</p></li>
+      <li class="step"><div class="step-dot">04</div><h3>Segurança</h3><p>Configuro o acesso remoto e as regras de acesso, e verifico se há vulnerabilidades.</p></li>
+      <li class="step"><div class="step-dot">05</div><h3>Automação</h3><p>Crio rotinas automáticas para tarefas repetitivas e para os backups.</p></li>
+      <li class="step"><div class="step-dot">06</div><h3>Documentação</h3><p>Registro tudo o que foi feito, para o ambiente poder ser mantido depois.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -133,7 +150,7 @@
         <a class="brand" href="index.html" aria-label="PampaNode, página inicial">
           <span class="brand-word">Pampa<b>Node</b></span>
         </a>
-        <p>Infraestrutura, cloud e segurança para empresas que precisam de TI estável. Porto Alegre, RS.</p>
+        <p>Serviços de tecnologia para o ambiente de TI da sua empresa. Porto Alegre, RS.</p>
       </div>
       <div class="foot-col">
         <h4>Serviços</h4>
@@ -148,7 +165,6 @@
         <h4>Empresa</h4>
         <ul>
           <li><a href="arquitetura.html">Arquitetura</a></li>
-          <li><a href="processo.html">Processo</a></li>
           <li><a href="sobre.html">Sobre mim</a></li>
         </ul>
       </div>
